@@ -1,0 +1,572 @@
+openapi: 3.0.0
+info:
+  title: EventPulse Dashboard API
+  description: API for managing EventPulse
+  version: 1.0.0
+servers:
+  - url: http://localhost:3001/api
+    description: Local server
+  - url: http://99.79.75.7:3000/api
+    description: Staging server
+
+paths:
+  /auth/signUp:
+    post:
+      summary: User Sign Up
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: "tolopok319@heweek.com"
+                password:
+                  type: string
+                  example: "TestPassword123!"
+                groupRole:
+                  type: string
+                  example: "admin"
+              required:
+                - email
+                - password
+      responses:
+        "201":
+          description: User signed up successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User registered successfully."
+        "400":
+          description: Bad request - validation errors
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Validation error."
+
+  /auth/confirmSignUp:
+    post:
+      summary: Confirm Code
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: "tolopok319@heweek.com"
+                confirmationCode:
+                  type: string
+                  example: "315674"
+              required:
+                - username
+                - confirmationCode
+      responses:
+        "200":
+          description: Confirmation code validated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Confirmation code validated."
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid confirmation code."
+
+  /auth/signIn:
+    post:
+      summary: User Sign In
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: "zybimyki@teleg.eu"
+                password:
+                  type: string
+                  example: "TestPassword123!"
+              required:
+                - email
+                - password
+      responses:
+        "200":
+          description: User signed in successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIsInR..."
+                  message:
+                    type: string
+                    example: "Sign in successful."
+        "401":
+          description: Unauthorized - invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid email or password."
+
+  /auth/signOut:
+    post:
+      summary: User Sign Out
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: "pykyduca@polkaroad.net"
+              required:
+                - email
+      responses:
+        "200":
+          description: User signed out successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User signed out successfully."
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid request."
+
+  /auth/resendCode:
+    post:
+      summary: Resend Confirmation Code
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: "tolopok319@heweek.com"
+              required:
+                - username
+      responses:
+        "200":
+          description: Confirmation code resent successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Confirmation code resent."
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid request."
+
+  /auth/forgotPassword:
+    post:
+      summary: Request Password Reset
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: "pykyduca@polkaroad.net"
+              required:
+                - email
+      responses:
+        "200":
+          description: Password reset requested successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Password reset link sent."
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid email."
+
+  /auth/resetPassword:
+    post:
+      summary: Reset Password
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: "pykyduca@polkaroad.net"
+                verificationCode:
+                  type: string
+                  example: "091515"
+                newPassword:
+                  type: string
+                  example: "TestPassword123!"
+              required:
+                - email
+                - verificationCode
+                - newPassword
+      responses:
+        "200":
+          description: Password reset successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Password reset successfully."
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid request."
+
+  /v1/courses:
+    get:
+      summary: Get all courses
+      tags:
+        - course
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: A list of courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/course"
+        "400":
+          description: Bad request
+        "401":
+          description: Unauthorized - invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid username or password."
+
+    post:
+      summary: Create a new course
+      tags:
+        - course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/course"
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: course created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/course"
+        "400":
+          description: Bad request - video details not provided
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Do not upload videos."
+        "401":
+          description: Unauthorized - invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid username or password."
+
+  /v1/courses/{courseId}:
+    get:
+      summary: Get an course by ID
+      tags:
+        - course
+      parameters:
+        - in: path
+          name: courseId
+          required: true
+          schema:
+            type: string
+          description: The course ID
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: A single course
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/course"
+        "404":
+          description: course ID not found
+        "400":
+          description: Bad request
+        "401":
+          description: Unauthorized - invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid username or password."
+
+    put:
+      summary: Update an course by ID
+      tags:
+        - course
+      parameters:
+        - in: path
+          name: courseId
+          required: true
+          schema:
+            type: string
+          description: The course ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/course"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: course updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/course"
+        "404":
+          description: course not found
+        "400":
+          description: Bad request
+        "401":
+          description: Unauthorized - invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid username or password."
+
+    delete:
+      summary: Delete an course by ID
+      tags:
+        - course
+      parameters:
+        - in: path
+          name: courseId
+          required: true
+          schema:
+            type: string
+          description: The course ID
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: course deleted successfully
+        "404":
+          description: course not found
+        "400":
+          description: Bad request
+        "401":
+          description: Unauthorized - invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid username or password."
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Video:
+      type: object
+      properties:
+        videoName:
+          type: string
+          example: "Introduction to JavaScript"
+        url:
+          type: string
+          example: "http://example.com/videos/js-intro.mp4"
+
+    CoverImage:
+      type: object
+      properties:
+        imageName:
+          type: string
+          example: "course-cover.jpg"
+        url:
+          type: string
+          example: "http://example.com/images/course-cover.jpg"
+
+    course:
+      type: object
+      properties:
+        courseId:
+          type: string
+        userId:
+          type: string
+        course_name:
+          type: string
+          example: "Annual Tech Conference"
+        description:
+          type: string
+          example: "A conference that brings together tech enthusiasts and professionals."
+        presenter:
+          type: string
+          example: "Jane Doe"
+        language:
+          type: string
+          example: "English"
+        category:
+          type: string
+          example: "Technology"
+        date:
+          type: string
+          format: date
+          example: "2024-09-30"
+        startTime:
+          type: string
+          example: "10:00 AM"
+        endTime:
+          type: string
+          example: "5:00 PM"
+        coverImage:
+          type: array
+          items:
+            $ref: "#/components/schemas/CoverImage"
+        video:
+          type: array
+          items:
+            $ref: "#/components/schemas/Video"
+        status:
+          type: string
+          enum:
+            - active
+            - inactive
+            - ongoing
+            - complete
+          example: "active"
+      required:
+        - courseId
+        - userId
+        - course_name
+        - status
+        - date
+        - startTime
+        - endTime
